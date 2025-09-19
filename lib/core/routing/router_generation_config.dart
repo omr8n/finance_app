@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/login_screen.dart';
-import '../../features/main_screen/main_screen.dart';
+import '../../features/root_view/root_veiw.dart';
 import '../../features/on_boarding_screen/on_boarding_screen.dart';
 import '../../features/verify_otp/verify_otp_screen.dart';
 import 'app_routes.dart';
@@ -28,7 +28,7 @@ class RouterGenerationConfig {
       GoRoute(
         path: AppRoutes.mainScreen,
         name: AppRoutes.mainScreen,
-        builder: (context, state) => const MainScreen(),
+        builder: (context, state) => const RootView(),
       ),
     ],
   );

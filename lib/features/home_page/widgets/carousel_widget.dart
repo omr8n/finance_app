@@ -20,20 +20,23 @@ class _CustomCarsouselWidgetState extends State<CustomCarsouselWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CarouselSlider(
+        CarouselSlider.builder(
+          itemCount: 3,
           options: CarouselOptions(
             height: 263.h,
             padEnds: false,
+            animateToClosest: true,
             viewportFraction: 0.7,
             enlargeCenterPage: true,
-            enlargeFactor: 0.05,
+            enlargeFactor: 0.2,
             onPageChanged: (index, reason) {
               setState(() {
                 currentIndexPage = index;
               });
             },
           ),
-          items: [CardItemWidget(), CardItemWidget(), CardItemWidget()],
+          itemBuilder: (context, index, realIndex) => CardItemWidget(),
+          //    items: [CardItemWidget(), CardItemWidget(), CardItemWidget()],
         ),
         const HeightSpace(16),
         DotsIndicator(
@@ -44,6 +47,7 @@ class _CustomCarsouselWidgetState extends State<CustomCarsouselWidget> {
             color: Color(0xffE3E9ED),
             size: const Size.square(9.0),
             activeSize: const Size(18.0, 9.0),
+            //activeColor: Colors.red,
             activeShape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5.0),
             ),

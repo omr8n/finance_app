@@ -51,16 +51,16 @@ class CardItemWidget extends StatelessWidget {
             fit: BoxFit.fill,
           ),
         ),
-        Positioned(
-          bottom: 0,
-          left: 0,
-          child: Image.asset(
-            AppAssets.layer1,
-            width: 207.w,
-            height: 200.h,
-            fit: BoxFit.fill,
-          ),
-        ),
+        // Positioned(
+        //   bottom: 0,
+        //   left: 0,
+        //   child: Image.asset(
+        //     AppAssets.layer1,
+        //     width: 207.w,
+        //     height: 200.h,
+        //     fit: BoxFit.fill,
+        //   ),
+        // ),
         Positioned(
           left: 24.w,
           top: 24.w,

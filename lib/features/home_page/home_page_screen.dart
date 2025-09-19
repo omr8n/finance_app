@@ -14,6 +14,28 @@ class HomePageScreen extends StatefulWidget {
 }
 
 class _HomePageScreenState extends State<HomePageScreen> {
+  static List<Widget> items = [
+    CustomHomePageItem(
+      title: "Send Money",
+      description: "Take acc to acc",
+      iconData: Icons.send,
+    ),
+    CustomHomePageItem(
+      title: "Pay the bill",
+      description: "Lorem ipsum",
+      iconData: Icons.wallet,
+    ),
+    CustomHomePageItem(
+      title: "Request",
+      description: "Lorem ipsum",
+      iconData: Icons.send,
+    ),
+    CustomHomePageItem(
+      title: "Contact",
+      description: "Lorem ipsum",
+      iconData: Icons.contact_emergency,
+    ),
+  ];
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -26,34 +48,16 @@ class _HomePageScreenState extends State<HomePageScreen> {
           CustomCarsouselWidget(),
           HeightSpace(24),
           Expanded(
-            child: GridView(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 8.sp,
-                crossAxisSpacing: 16.sp,
-              ),
-              children: [
-                CustomHomePageItem(
-                  title: "Send Money",
-                  description: "Take acc to acc",
-                  iconData: Icons.send,
-                ),
-                CustomHomePageItem(
-                  title: "Pay the bill",
-                  description: "Lorem ipsum",
-                  iconData: Icons.wallet,
-                ),
-                CustomHomePageItem(
-                  title: "Request",
-                  description: "Lorem ipsum",
-                  iconData: Icons.send,
-                ),
-                CustomHomePageItem(
-                  title: "Contact",
-                  description: "Lorem ipsum",
-                  iconData: Icons.contact_emergency,
-                ),
-              ],
+            child: GridView.count(
+              crossAxisCount: 2,
+              mainAxisSpacing: 8.sp,
+              crossAxisSpacing: 16.sp,
+              // gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              //   crossAxisCount: 2,
+              // mainAxisSpacing: 8.sp,
+              // crossAxisSpacing: 16.sp,
+              // ),
+              children: items,
             ),
           ),
         ],

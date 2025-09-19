@@ -9,11 +9,13 @@ class CustomHomePageItem extends StatelessWidget {
   final IconData iconData;
   final String title;
   final String description;
+  final void Function()? onTap;
   const CustomHomePageItem({
     super.key,
     required this.iconData,
     required this.title,
     required this.description,
+    this.onTap,
   });
 
   @override
@@ -24,24 +26,31 @@ class CustomHomePageItem extends StatelessWidget {
         border: Border.all(color: const Color(0xffE3E9ED), width: 1),
         borderRadius: BorderRadius.circular(16.r),
       ),
-      child: Center(
-        child: Column(
-          children: [
-            Container(
-              width: 48.w,
-              height: 48.w,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: Color(0xffECF1F6),
-                borderRadius: BorderRadius.circular(16.r),
+      child: InkWell(
+        onTap: onTap,
+        child: Center(
+          child: Column(
+            children: [
+              Container(
+                width: 48.w,
+                height: 48.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Color(0xffECF1F6),
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Icon(
+                  iconData,
+                  size: 20.sp,
+                  color: AppColors.primaryColor,
+                ),
               ),
-              child: Icon(iconData, size: 20.sp, color: AppColors.primaryColor),
-            ),
-            const HeightSpace(12),
-            Text(title, style: AppStyles.black15BoldStyle),
-            const HeightSpace(8),
-            Text(description, style: AppStyles.grey12MediumStyle),
-          ],
+              const HeightSpace(12),
+              Text(title, style: AppStyles.black15BoldStyle),
+              const HeightSpace(8),
+              Text(description, style: AppStyles.grey12MediumStyle),
+            ],
+          ),
         ),
       ),
     );
